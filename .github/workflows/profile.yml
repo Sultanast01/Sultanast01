@@ -1,8 +1,8 @@
-name: Pink monkey jungle
+name: Profile card
 
 on:
   schedule:
-    - cron: "0 */6 * * *"     # refresh your stats 4x a day
+    - cron: "17 */6 * * *"   # refresh stats 4x a day
   workflow_dispatch:          # run it by hand from the Actions tab
   push:
     branches: [main]
@@ -18,11 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Draw the jungle
+      - name: Draw header and stats card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
-        run: python scripts/jungle.py dist/jungle.svg
+        run: python scripts/profile_card.py dist
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

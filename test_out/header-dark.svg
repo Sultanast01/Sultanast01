@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150">
+<style>
+  .n { font: 700 36px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; animation: in .6s ease-out .1s backwards; }
+  .r { font: 600 16px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f06595; animation: in .6s ease-out .35s backwards; }
+  .t { font: 400 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8d96a0; animation: in .6s ease-out .55s backwards; }
+  .bar { transform-origin: 0 0; animation: grow .9s cubic-bezier(.2,.7,.2,1) .2s backwards; }
+  .cur { animation: blink 1.1s steps(1) infinite; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+<rect class="bar" x="0" y="24" width="56" height="4" rx="2" fill="#f06595"/>
+<text x="0" y="76" class="n">Your Name<tspan class="cur" fill="#f06595">_</tspan></text>
+<text x="0" y="106" class="r">Machine Learning · Data Science · Backend</text>
+<text x="0" y="134" class="t">Computer Science student building with Python and contributing to open source.</text>
+</svg>
