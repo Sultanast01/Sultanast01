@@ -13,6 +13,8 @@ I'm a Computer Science student working on machine learning, data, and backend de
 - Contributing to open-source Python projects
 - Learning full-stack development (JavaScript, React, Flask) and C++
 
+💼 **Open to:** software engineering and ML internships
+
 ### Selected projects
 
 | Project | What it does | Stack |
