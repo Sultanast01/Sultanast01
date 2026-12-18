@@ -5,7 +5,7 @@
 
 I'm a Computer Science student working on machine learning, data, and backend development. I like turning models into tools people can actually use, and I'm learning in public through open source.
 
-[LinkedIn](https://www.linkedin.com/in/odekunlefoyinsola/) · [Email](mailto:odekunlefoyinsola@.com)
+[LinkedIn](https://www.linkedin.com/in/odekunlefoyinsola/) · [Email](mailto:odekunlefoyinsola@gmail.com)
 
 ### Currently
 
