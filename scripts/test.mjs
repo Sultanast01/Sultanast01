@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { computeStats, levels, streakSvg, contribSvg, placeholderSvg } from './generate.mjs';
+import { computeStats, levels, streakSvg, contribSvg, placeholderSvg, statsSvg } from './generate.mjs';
 const mk = (arr) => arr.map((c, i) => ({ date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), count: c }));
 let s = computeStats(mk([0, 1, 1, 1]));
 assert.equal(s.current, 3); assert.equal(s.activeToday, true); assert.equal(s.longest.len, 3); assert.equal(s.next.outfit, 'glasses');
@@ -16,4 +16,6 @@ const days = mk(Array.from({ length: 400 }, (_, i) => (i % 3 ? i % 7 : 0)));
 for (const svg of [streakSvg(computeStats(days), 'x'), contribSvg(days, 'x'), placeholderSvg('streak.exe', 900, 250), streakSvg(computeStats(mk([0, 0])), 'x')]) {
   assert.ok(svg.startsWith('<svg') && svg.endsWith('</svg>')); assert.ok(!/<script|onload|href=/i.test(svg));
 }
+const ns = statsSvg({ prs: 14, merged: 9, commits: 1234, issues: 0 }, 'x');
+assert.ok(ns.startsWith('<svg') && !/<script|onload|href=/i.test(ns) && ns.includes('numbers.exe'));
 console.log('all stats checks passed');

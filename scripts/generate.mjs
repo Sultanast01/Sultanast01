@@ -44,17 +44,21 @@ async function gql(query, variables, token) {
   if (!res.ok || body.errors) { throw new Error(`GitHub API error: ${JSON.stringify(body.errors || body.message)}`); }
   return body.data;
 }
-export async function fetchDays(login, token) {
-  const user = await gql('query($l:String!){user(login:$l){createdAt}}', { l: login }, token);
+export async function fetchData(login, token) {
+  const user = await gql('query($l:String!){user(login:$l){createdAt pullRequests{totalCount} merged:pullRequests(states:MERGED){totalCount}}}', { l: login }, token);
   const created = new Date(user.user.createdAt), now = new Date();
   const map = new Map();
+  const extra = { prs: user.user.pullRequests.totalCount, merged: user.user.merged.totalCount, commits: 0, issues: 0 };
   for (let from = new Date(created); from < now;) {
     const to = new Date(Math.min(from.getTime() + 364 * 86400000, now.getTime()));
-    const d = await gql('query($l:String!,$f:DateTime!,$t:DateTime!){user(login:$l){contributionsCollection(from:$f,to:$t){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}', { l: login, f: from.toISOString(), t: to.toISOString() }, token);
-    d.user.contributionsCollection.contributionCalendar.weeks.forEach((w) => w.contributionDays.forEach((x) => map.set(x.date, x.contributionCount)));
+    const d = await gql('query($l:String!,$f:DateTime!,$t:DateTime!){user(login:$l){contributionsCollection(from:$f,to:$t){totalCommitContributions totalIssueContributions contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}', { l: login, f: from.toISOString(), t: to.toISOString() }, token);
+    const cc = d.user.contributionsCollection;
+    extra.commits += cc.totalCommitContributions; extra.issues += cc.totalIssueContributions;
+    cc.contributionCalendar.weeks.forEach((w) => w.contributionDays.forEach((x) => map.set(x.date, x.contributionCount)));
     from = new Date(to.getTime() + 1000);
   }
-  return [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, count]) => ({ date, count }));
+  const days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, count]) => ({ date, count }));
+  return { days, extra };
 }
 
 // ---------------------------------------------------------------- shared drawing -----------------------------------------
@@ -186,6 +190,19 @@ export function contribSvg(days, updated) {
   return svgWrap(W, H, 'contributions.exe', `GitHub contributions for the last year, drawn as a pixel garden with a monkey walking through it. ${sum} contributions on ${shown} days.`, css, '', body);
 }
 
+// ---------------------------------------------------------------- numbers card ------------------------------------------------
+export function statsSvg(x, updated) {
+  const W = 900, H = 204, IW = W - 28;
+  const tiles = [['bow', 'PULL REQUESTS', x.prs], ['sparkle', 'MERGED', x.merged], ['cherry', 'COMMITS', x.commits], ['heart', 'ISSUES', x.issues]];
+  const inner = tiles.map(([icon, label, n], i) => {
+    const tx = 40 + i * 205, num = reveal(`n${i}`, tx, 100, 5, fmt(n), i === 1 ? '#B03F7A' : INK, 0.2 + i * 0.25);
+    return `<g class="ic" style="animation-delay:${(i * 0.3).toFixed(1)}s">${sprite(icon, tx, 62, 3)}</g><text x="${tx + 52}" y="82" font-size="14" fill="${INK}" opacity=".8">${label}</text>${num.markup}`;
+  }).join('');
+  const css = '.ic{animation:ic 2.4s steps(1,end) infinite}@keyframes ic{50%{transform:translateY(-4px)}}';
+  const body = windowFrame(W, H, 'numbers.exe', `${inner}<text x="40" y="${H - 28 - 12}" font-size="11" fill="${INK}" opacity=".6">public activity only, updated <tspan class="num">${esc(updated)}</tspan> UTC</text>`);
+  return svgWrap(W, H, 'numbers.exe', `GitHub numbers: ${x.prs} pull requests, ${x.merged} merged, ${x.commits} commits, ${x.issues} issues`, css, '', body);
+}
+
 // ---------------------------------------------------------------- placeholder -----------------------------------------------
 export function placeholderSvg(label, W, H) {
   const mk = monkey(W - 28 - 140, 70, 4, 0, true);
@@ -204,21 +221,24 @@ async function main() {
   if (args.includes('--placeholder')) {
     write('streak.svg', placeholderSvg('streak.exe', 900, 250));
     write('contrib.svg', placeholderSvg('contributions.exe', 900, 250));
+    write('stats.svg', placeholderSvg('numbers.exe', 900, 204));
     console.log('placeholders written'); return;
   }
-  let days;
+  let days, extra;
   if (args.includes('--demo')) {
     days = []; const end = Date.UTC(2026, 11, 20);
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let i = 560; i >= 0; i--) { const d = new Date(end - i * 86400000); const busy = i < 12 || (d.getUTCDay() % 6 !== 0 && rnd() > 0.28); days.push({ date: d.toISOString().slice(0, 10), count: busy ? 1 + Math.floor(rnd() * rnd() * 14) : 0 }); }
+    extra = { prs: 14, merged: 9, commits: 612, issues: 3 };
   } else {
     const login = process.env.GH_USER, token = process.env.GH_TOKEN;
     if (!login || !token) { throw new Error('Set GH_USER and GH_TOKEN (the Action does this for you).'); }
-    days = await fetchDays(login, token);
+    ({ days, extra } = await fetchData(login, token));
   }
   const updated = new Date().toISOString().slice(0, 16).replace('T', ' ');
   write('streak.svg', streakSvg(computeStats(days), updated));
   write('contrib.svg', contribSvg(days, updated));
+  write('stats.svg', statsSvg(extra, updated));
   console.log('stats written', computeStats(days));
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { main().catch((e) => { console.error(e.message); process.exit(1); }); }
