@@ -1,38 +1,60 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sultanast01/Sultanast01/output/header-dark.svg">
-  <img alt="Header with my name and focus areas" src="https://raw.githubusercontent.com/Sultanast01/Sultanast01/output/header-light.svg" width="100%">
-</picture>
+<div align="center">
 
-I'm a Computer Science student working on machine learning, data, and backend development. I like turning models into tools people can actually use, and I'm learning in public through open source.
+<img src="assets/banner.svg" alt="Foyinsola Odekunle: Computer and Information Science student heading for ML research" width="100%">
 
-[LinkedIn](https://www.linkedin.com/in/odekunlefoyinsola/) · [Email](mailto:odekunlefoyinsola@gmail.com)
+</div>
 
-### Currently
+<img src="assets/h-about.svg" alt="about.exe" width="100%">
 
-- Building an ML-based network intrusion detection system on CIC-IDS2017
-- Contributing to open-source Python projects
-- Learning full-stack development (JavaScript, React, Flask) and C++
+Hi, I'm **Foyinsola Odekunle**. I'm a third-year Computer and Information Science student at Lead City University in Oyo, Nigeria.
 
-💼 **Open to:** software engineering and ML internships
+- Aiming for **ML research**, and for building AI that works well for Africans
+- Interested in **AI safety** and in how language models can be attacked and defended
+- Learning web development (HTML, CSS, JavaScript, React) and backend, so my models can end up in real products
+- Looking for hackathons, programmes and research opportunities, especially ones that take me abroad
 
-### Selected projects
+<img src="assets/divider.svg" alt="" width="100%">
 
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [ml-network-intrusion-detection](https://github.com/Sultanast01/ml-network-intrusion-detection) | *In progress:* classifying network traffic as benign or malicious, with threat classification experiments | Python · pandas · scikit-learn |
-| [Narrately](https://github.com/Sultanast01/Narrately) | Turns documents into audiobooks | HTML · JavaScript |
-| [nigerian-food-classifier](https://github.com/Sultanast01/nigerian-food-classifier) | Recognises Nigerian dishes from photos | Python · Jupyter |
-| [machine-learning-projects](https://github.com/Sultanast01/machine-learning-projects) | A collection of ML experiments and notebooks | Python · Jupyter |
+<img src="assets/h-projects.svg" alt="projects.exe" width="100%">
 
+| Project | What it is | Status |
+| :-- | :-- | :-- |
+| [**BowCode**](https://github.com/Sultanast01/bowcode) | A VS Code extension: pink colour themes, file icons for every language, a pixel-art Retro sidebar, and a companion with a streak and a focus timer | in progress, v0.5 |
+| **Cherry Catcher** | A small retro pixel arcade game that runs in the browser | done, link coming |
+| [**Narrately**](https://github.com/Sultanast01/narrately) | A read-aloud app for documents | being revived |
+| **Network intrusion detection** | A machine-learning detector trained on the CIC-IDS2017 network traffic dataset | in progress |
+| **Prompt injection detector** | A Python, TF-IDF and scikit-learn classifier that flags prompt-injection attempts against LLMs | planned |
 
+**Open source:** one merged pull request in [pysad](https://github.com/selimfirat/pysad/pull/1403), adding runnable doctest examples.
 
-### Tools
+<img src="assets/divider.svg" alt="" width="100%">
 
-Python · pandas · NumPy · scikit-learn · Jupyter · Flask · Git · Linux
+<img src="assets/h-skills.svg" alt="skills.exe" width="100%">
 
-### Activity
+| | |
+| :-- | :-- |
+| **Machine learning** | Python, Pandas, NumPy, scikit-learn, PyTorch |
+| **Learning now** | HTML, CSS, JavaScript, React, backend basics |
+| **Also** | Kaggle competitions, VS Code extension development |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sultanast01/Sultanast01/output/stats-dark.svg">
-  <img alt="Contribution stats, streaks, activity heatmap and top languages" src="https://raw.githubusercontent.com/Sultanast01/Sultanast01/output/stats-light.svg" width="100%">
-</picture>
+I completed Zero To Mastery's Complete Machine Learning and Data Science Bootcamp.
+
+<img src="assets/learning.svg" alt="learning.exe: a looping loading bar for HTML, CSS and JavaScript, React and backend. Decorative." width="100%">
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+<img src="assets/streak.svg" alt="streak.exe: my current and longest GitHub streak and all-time contributions, redrawn daily" width="100%">
+
+<img src="assets/contrib.svg" alt="contributions.exe: my last year of GitHub contributions as a pixel garden" width="100%">
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+<img src="assets/h-contact.svg" alt="contact.exe" width="100%">
+
+[LinkedIn](https://linkedin.com/in/odekunlefoyinsola) · [GitHub](https://github.com/Sultanast01)
+
+<div align="center">
+
+<sub>made with pixels, cherries and a lot of rebuilds</sub>
+
+</div>
