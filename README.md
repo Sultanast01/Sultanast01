@@ -45,6 +45,8 @@ Third-year Computer and Information Science student at Lead City University in N
 
 <img src="assets/streak.svg" alt="streak.exe: my current and longest GitHub streak and all-time contributions, redrawn daily" width="100%">
 
+<img src="assets/stats.svg" alt="numbers.exe: my pull requests, merged pull requests, commits and issues on GitHub" width="100%">
+
 <img src="assets/contrib.svg" alt="contributions.exe: my last year of GitHub contributions as a pixel garden" width="100%">
 
 <img src="assets/divider.svg" alt="" width="100%">
