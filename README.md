@@ -27,7 +27,20 @@ Third-year Computer and Information Science student at Lead City University in N
 | **Network intrusion detection** | A machine-learning detector trained on the CIC-IDS2017 network traffic dataset | in progress |
 | **Prompt injection detector** | A Python, TF-IDF and scikit-learn classifier that flags prompt-injection attempts against LLMs | planned |
 
-**Open source:** one merged pull request in [pysad](https://github.com/selimfirat/pysad/pull/1403), adding runnable doctest examples.
+**Open source:** 12 merged pull requests so far, mostly documentation and small, careful fixes.
+
+| Project | What I changed |
+| :-- | :-- |
+| [**NVIDIA cudaq-pulse**](https://github.com/NVIDIA/cudaq-pulse/pull/921) | Pointed each API page to a starting tutorial |
+| [**OpenTelemetry Kotlin**](https://github.com/open-telemetry/opentelemetry-kotlin/pull/2013) | Documented metric callback rules and gauge name syntax ([and the cost of list and map attributes](https://github.com/open-telemetry/opentelemetry-kotlin/pull/2012)) |
+| [**Samsung Labs LittleBit**](https://github.com/SamsungLabs/LittleBit/pull/22) | Fixed bit extraction in the binary unpacker |
+| [**CityLearn**](https://github.com/citylearn-project/CityLearn/pull/612) | Wrote a guided reading of the KPI table and scorecard |
+| [**pysad**](https://github.com/selimfirat/pysad/pull/1403) | Added runnable doctest examples to the streaming statistics |
+| [**TimeTracker**](https://github.com/DRYTRIX/TimeTracker/pull/1093) | Labelled the PDF layout buttons for screen readers |
+| [**Aletheore**](https://github.com/Aletheore/Aletheore/pull/1938) | Added `--json` output to the `locate` command |
+| [**DeskcommCRM**](https://github.com/melgarafael/DeskcommCRM/pull/6798) | Translated the Feegow catalogs tab into English |
+| [**nanocell-csv**](https://github.com/CedricBonjour/nanocell-csv/pull/100) | Fixed Title Case capitalising the letter after an apostrophe |
+| [**guaipeca**](https://github.com/LuisEduardoAvila/guaipeca/pull/128) | Fixed the container deployment instructions |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
