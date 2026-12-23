@@ -22,7 +22,7 @@ Third-year Computer and Information Science student at Lead City University in N
 | Project | What it is | Status |
 | :-- | :-- | :-- |
 | **BowCode** | A VS Code extension with pink colour themes, a different icon for every kind of file, a pixel-art Retro sidebar, and a small companion that tracks your coding streak and runs a focus timer | in progress (v0.5) |
-||[**Pixmas**](https://sultanast01.github.io/pixmas/) | A pixel greeting card maker for Christmas and New Year: build an avatar, write a message, send a card | live |
+| [**Pixmas**](https://sultanast01.github.io/pixmas/) | A pixel greeting card maker for Christmas and New Year: build an avatar, write a message, send a card | live |
 | [**Cherry Catcher**](https://sultanast01.github.io/cherry-catcher/) | A retro pixel arcade game for the browser: catch cherries, dodge bugs, unlock outfits | live |
 | [**Narrately**](https://github.com/Sultanast01/narrately) | An app that reads your documents aloud | being revived |
 | **Network intrusion detection** | A machine-learning detector trained on the CIC-IDS2017 network traffic dataset | in progress |
